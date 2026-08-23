@@ -33,11 +33,10 @@ const Projects = () => {
               <button
                 key={tech}
                 onClick={() => setFilter(tech)}
-                className={`px-3 py-1 rounded-full text-sm font-normal border ${
-                  filter === tech
-                    ? "bg-red-950 text-white"
-                    : "border-gray-300 dark:border-slate-700 text-slate-700 dark:text-neutral-100"
-                } hover:bg-red-950 hover:text-white transition`}
+                className={`px-3 py-1 rounded-full text-sm font-normal border ${filter === tech
+                  ? "bg-red-950 text-white"
+                  : "border-gray-300 dark:border-slate-700 text-slate-700 dark:text-neutral-100"
+                  } hover:bg-red-950 hover:text-white transition`}
               >
                 {tech}
               </button>
@@ -58,7 +57,7 @@ const Projects = () => {
               <img
                 src={project.image}
                 alt={project.title}
-                className="w-full h-fit object-cover rounded-t-lg mb-2"
+                className="w-full h-fit object-cover object-center rounded-t-lg mb-2"
               />
               <div className="px-8 text-left flex flex-col h-full pt-3 ">
                 <div className="flex items-center flex-wrap pb-3">

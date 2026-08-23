@@ -3,6 +3,7 @@ import sipetak from "../assets/projects/sipetak.jpg";
 import nuansaBudaya from "../assets/projects/nuansaBudaya.jpg";
 import shoemag from "../assets/projects/shoemag.jpg";
 import madeByCan from "../assets/projects/madeByCan.jpg";
+import djoin from "../assets/projects/djoin.png";
 
 export const allTechnologies = [
   "All",
@@ -17,11 +18,22 @@ export const allTechnologies = [
 
 export const projects = [
   {
+    id: 7,
+    name: "Djoin Creative Design Internship Project",
+    image: djoin,
+    title: "Internship Project",
+    status: "Completed",
+    description: `A comprehensive creative design project developed during my professional internship at Djoin. This project focuses on crafting intuitive, user-centric interfaces and seamless digital experiences, showcasing my ability to translate complex product requirements into visually engaging and highly functional design solutions.`,
+    tech: ["Figma"],
+    live: "https://www.figma.com/design/zS6CVUNA8L4bgMCg6aBIbQ/Desain-Magang-Djoin",
+    figma: "https://www.figma.com/design/zS6CVUNA8L4bgMCg6aBIbQ/Desain-Magang-Djoin",
+  },
+  {
     id: 1,
     name: "MadeByCan",
     image: madeByCan,
     title: "Project Base Learning",
-    status: "In Progress",
+    status: "Completed",
     description: `A modern e-commerce platform built using React.js, Laravel,
       Tailwind CSS, and PostgreSQL, aimed at delivering seamless online
       shopping experience.`,
