@@ -1,136 +1,139 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Sun, Moon, Menu, X } from "lucide-react";
-import { useTheme } from "../context/ThemeContext";
+import { motion as Motion, AnimatePresence } from "framer-motion";
+import { Menu, X, FileDown } from "lucide-react";
 
 const navLinks = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
   { href: "#technologies", label: "Technologies" },
   { href: "#projects", label: "Projects" },
   { href: "#design", label: "Design" },
 ];
 
-export default function Navbar() {
-  const { darkMode, toggleTheme } = useTheme();
+export default function Navbar({ onOpenPdf }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("#home");
+  const [scrolled, setScrolled] = useState(false);
 
-  // Scroll spy effect
   useEffect(() => {
     const handleScroll = () => {
-      const sections = navLinks.map(link =>
-        document.querySelector(link.href)
-      );
-      const scrollY = window.scrollY + 100;
+      setScrolled(window.scrollY > 16);
 
-      for (let i = 0; i < sections.length; i++) {
-        const section = sections[i];
-        if (
-          section?.offsetTop &&
-          section?.offsetTop <= scrollY &&
-          section.offsetTop + section.offsetHeight > scrollY
-        ) {
+      const scrollY = window.scrollY + 140;
+      for (let i = navLinks.length - 1; i >= 0; i--) {
+        const section = document.querySelector(navLinks[i].href);
+        if (section && section.offsetTop <= scrollY) {
           setActiveLink(navLinks[i].href);
+          break;
         }
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <>
-      {/* Navbar */}
-      <motion.nav
+      <Motion.nav
         initial={{ y: -50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 1, delay: 0.7 }}
-        className="flex justify-between items-center fixed top-0 left-0 w-full z-40 bg-stone-200/60 dark:bg-slate-950/60 backdrop-blur-md px-6 sm:px-10 lg:px-20 py-4"
+        transition={{ duration: 0.5 }}
+        className={`flex justify-between items-center fixed top-0 left-0 w-full z-40 px-6 sm:px-10 lg:px-20 py-4 transition-all duration-300 ${
+          scrolled
+            ? "bg-[#F4F8FD]/90 backdrop-blur-md border-b border-[#D0E2F7] shadow-[0_4px_20px_-8px_rgba(7,23,43,0.10)]"
+            : "bg-[#F4F8FD]/70 backdrop-blur-md"
+        }`}
       >
-        <h1 className="text-2xl font-bold text-red-950 dark:text-neutral-50">Aditya <span className="text-red-900 dark:text-neutral-50"> Saputra</span></h1>
+        {/* Brand */}
+        <a href="#home" className="text-2xl font-bold text-[#07172B]">
+          Aditya <span className="text-[#1D4ED8]">Saputra</span>
+        </a>
 
-        {/* Desktop Nav */}
+        {/* Desktop Links */}
         <ul className="hidden md:flex gap-6 text-md font-semibold items-center">
-          {navLinks.map(({ href, label }) => (
-            <li key={href}>
-              <a
-                href={href}
-                className={`transition-colors ${
-                  activeLink === href
-                    ? "text-red-950 dark:text-white border-b-2 border-spacing-y pb-1 border-red-950 dark:border-white"
-                    : "text-slate-600 dark:text-slate-400 hover:text-red-800 dark:hover:text-white"
-                }`}
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-          {/* <li>
+          {navLinks.map(({ href, label }) => {
+            const isActive = activeLink === href;
+            return (
+              <li key={href}>
+                <a
+                  href={href}
+                  className={`transition-colors ${
+                    isActive
+                      ? "text-[#07172B] border-b-2 pb-1 border-[#1D4ED8]"
+                      : "text-[#4B678A] hover:text-[#1D4ED8]"
+                  }`}
+                >
+                  {label}
+                </a>
+              </li>
+            );
+          })}
+          <li>
             <button
-              onClick={toggleTheme}
-              className={`w-16 h-8 flex items-center rounded-full p-1 transition-colors duration-300
-                ${darkMode ? "bg-slate-700" : "bg-amber-500"}`}
-              aria-label="Toggle Dark Mode"
+              onClick={onOpenPdf}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-[#07172B] text-white hover:bg-[#1D4ED8] transition-colors shadow-sm"
             >
-              <motion.div
-                layout
-                transition={{ type: "spring", stiffness: 700, damping: 30 }}
-                className="w-6 h-6 rounded-full flex items-center justify-center bg-white"
-                style={{ marginLeft: darkMode ? "auto" : "0" }}
-              >
-                {darkMode ? (
-                  <Moon size={14} className="text-slate-700" />
-                ) : (
-                  <Sun size={14} className="text-amber-500" />
-                )}
-              </motion.div>
+              <FileDown size={16} />
+              <span>Portfolio PDF</span>
             </button>
-          </li> */}
+          </li>
         </ul>
 
-        {/* Mobile Menu Toggle */}
-        <div className="md:hidden flex items-center gap-3">
-          {/* <button onClick={toggleTheme} aria-label="Toggle Theme">
-            {darkMode ? <Moon size={22} className="text-neutral-50" /> : <Sun size={22} className="text-amber-500" />}
-          </button> */}
-          <button onClick={() => setMenuOpen(true)} aria-label="Open Menu">
-            <Menu size={28} />
+        {/* Mobile Controls */}
+        <div className="md:hidden flex items-center gap-2.5">
+          <button
+            onClick={onOpenPdf}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#07172B] text-white hover:bg-[#1D4ED8] transition-colors"
+          >
+            <FileDown size={14} />
+            <span>PDF</span>
+          </button>
+          <button
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open Menu"
+            className="p-1.5 rounded-lg text-[#07172B] hover:bg-[#E8F1FB] transition-colors"
+          >
+            <Menu size={26} />
           </button>
         </div>
-      </motion.nav>
+      </Motion.nav>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "tween", duration: 0.4 }}
-            className="fixed inset-0 bg-white/70 dark:bg-neutral-950/80 backdrop-blur-xl z-50 flex flex-col items-center justify-center px-8"
+          <Motion.div
+            initial={{ opacity: 0, x: "100%" }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: "100%" }}
+            transition={{ type: "tween", duration: 0.28 }}
+            className="fixed inset-0 z-50 bg-[#F4F8FD]/95 backdrop-blur-xl flex flex-col justify-between p-6"
           >
-            {/* Close button */}
-            <button
-              onClick={() => setMenuOpen(false)}
-              aria-label="Close Menu"
-              className="absolute top-6 right-6 text-red-900 dark:text-white"
-            >
-              <X size={28} />
-            </button>
+            <div className="flex items-center justify-between">
+              <span className="text-xl font-bold text-[#07172B]">
+                Aditya <span className="text-[#1D4ED8]">Saputra</span>
+              </span>
+              <button
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close Menu"
+                className="p-2 rounded-lg text-[#07172B] hover:bg-[#E8F1FB]"
+              >
+                <X size={26} />
+              </button>
+            </div>
 
-            {/* Mobile Links */}
-            <ul className="flex flex-col gap-6 text-lg font-semibold text-center">
+            <ul className="flex flex-col gap-3 text-center">
               {navLinks.map(({ href, label }) => (
                 <li key={href}>
                   <a
                     href={href}
                     onClick={() => setMenuOpen(false)}
-                    className={`block transition-colors  ${
+                    className={`block py-3 rounded-xl text-lg font-semibold transition-colors ${
                       activeLink === href
-                        ? "text-red-950 dark:text-white"
-                        : "text-slate-600 dark:text-slate-400 hover:text-red-900 dark:hover:text-white"
+                        ? "bg-[#E8F1FB] text-[#1D4ED8]"
+                        : "text-[#1E3A5F] hover:bg-[#E8F1FB]/60"
                     }`}
                   >
                     {label}
@@ -138,7 +141,18 @@ export default function Navbar() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+
+            <button
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenPdf();
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-[#07172B] text-white font-semibold hover:bg-[#1D4ED8] transition-colors"
+            >
+              <FileDown size={18} />
+              <span>View &amp; Save Portfolio PDF</span>
+            </button>
+          </Motion.div>
         )}
       </AnimatePresence>
     </>

@@ -1,10 +1,7 @@
 import cv from "../assets/cv/CV Aditya Saputra.pdf";
 
-import profileDark from "../assets/profile/profile-dark.jpg";
 import profileLight from "../assets/profile/GGS.jpg";
-
-import aboutDark from "../assets/about/about-dark.jpg";
-import aboutLight from "../assets/about/about-light.jpg";
+import aboutLight from "../assets/about/about-light.jpeg";
 
 // hero
 export const hero = {
@@ -14,7 +11,7 @@ export const hero = {
   description: `Creative Designer, UI/UX Designer, and Frontend Developer skilled in Photoshop,
    Premiere Pro, Canva, Figma, and React—passionate about turning ideas into visually engaging digital experiences.`,
   imageProfileLight: profileLight,
-  imageProfileDark: profileDark,
+  imageProfileDark: profileLight,
   resume: cv,
   hire: "https://wa.me/6285174441396",
 };
@@ -27,7 +24,7 @@ export const socialLinks = [
   {
     label: "Email",
     href: "mailto:aditya1609saputra@gmail.com",
-    icon: "email", // custom handle
+    icon: "email",
   },
   {
     href: "https://www.instagram.com/adityaasptraa/",
@@ -38,13 +35,63 @@ export const socialLinks = [
 
 // about
 export const aboutMe = {
-  description: `  An undergraduate Information Technology student at Bali State Polytechnic with a strong passion for technology and design. 
+  description: `An undergraduate Information Technology student at Bali State Polytechnic with a strong passion for technology and design. 
   As a creative and detail-oriented Graphic Designer, UI/UX Designer, and Frontend Developer, I have hands-on experience with Adobe Photoshop, 
   Adobe Premiere Pro, Canva, Figma, and React.js.
-   I’m quick to adapt to new technologies, eager to learn, and committed to growing through collaboration and innovation.`,
+  I’m quick to adapt to new technologies, eager to learn, and committed to growing through collaboration and innovation.`,
   imageAboutLight: aboutLight,
-  imageAboutDark: aboutDark,
+  imageAboutDark: aboutLight,
 };
+
+// skills from CV
+export const cvSkills = [
+  {
+    title: "Design & Multimedia",
+    subtitle: "Visual communication, branding & production",
+    items: [
+      "Graphic Design",
+      "UI/UX Design",
+      "Layout & Composition",
+      "Visual Communication",
+      "Social Media Content Creation",
+      "Photography",
+      "Videography & Camera Operation",
+      "Video Editing",
+    ],
+  },
+  {
+    title: "Core & Soft Skills",
+    subtitle: "Collaboration, leadership & work ethic",
+    items: [
+      "Creative Thinking",
+      "Communication",
+      "Teamwork & Collaboration",
+      "Problem Solving",
+      "Time Management",
+      "Attention to Detail",
+      "Adaptability",
+      "Leadership & Coordination",
+    ],
+  },
+  {
+    title: "Technical & Languages",
+    subtitle: "Web engineering, databases & communication",
+    items: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React.js",
+      "MySQL",
+      "Laravel",
+      "CodeIgniter",
+      "Tailwind CSS",
+    ],
+    languages: [
+      { name: "Bahasa Indonesia", level: "Fluent" },
+      { name: "English", level: "Intermediate" },
+    ],
+  },
+];
 
 // technologies
 export const technologies = [
@@ -58,6 +105,18 @@ export const technologies = [
     name: "Premiere Pro",
     icon: "SiAdobepremierepro",
     color: "text-purple-950",
+    level: "advanced",
+  },
+  {
+    name: "DaVinci Resolve",
+    icon: "SiDavinciresolve",
+    color: "text-blue-900",
+    level: "advanced",
+  },
+  {
+    name: "CapCut",
+    icon: "Clapperboard",
+    color: "text-blue-900",
     level: "advanced",
   },
   {
@@ -117,5 +176,4 @@ export const technologies = [
     color: "text-cyan-300",
     level: "learning",
   },
-  
 ];

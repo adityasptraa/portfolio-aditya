@@ -1,16 +1,9 @@
-import { FaFigma, FaGithub } from "react-icons/fa";
-import { FaExternalLinkAlt } from "react-icons/fa";
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
+import { FaFigma, FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import { projects, allTechnologies } from "../data/projects";
 
-const animationProps = {
-  whileInView: { opacity: 1, y: 0 },
-  initial: { y: 50, opacity: 0 },
-  transition: { duration: 1 },
-};
-
-const Projects = () => {
+export default function Projects() {
   const [filter, setFilter] = useState("All");
 
   const filteredProjects =
@@ -19,111 +12,145 @@ const Projects = () => {
       : projects.filter((p) => p.tech.includes(filter));
 
   return (
-    <section id="projects" className="p-10 sm:p-20 overflow-hidden">
-      <motion.div className="max-w-6xl mx-auto text-center" {...animationProps}>
-        <motion.h1
-          {...animationProps}
-          className="text-2xl sm:text-5xl font-bold text-red-950 dark:text-neutral-50"
-        >
-          My <span className="dark:text-sky-700">Projects</span>
-          <p className="text-gray-600 dark:text-gray-400 mb-5 text-sm  pt-3 sm:pt-5 font-normal">
-          </p>
-          <div className="flex flex-wrap gap-2 justify-center mb-5 sm:mb-10">
-            {allTechnologies.map((tech) => (
+    <section
+      id="projects"
+      className="py-16 sm:py-24 border-t border-[#D0E2F7]/80"
+    >
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <h2 className="text-2xl sm:text-5xl font-bold text-[#07172B]">
+            My <span className="text-[#1D4ED8]">Projects</span>
+          </h2>
+        </div>
+
+        {/* Filter Pills */}
+        <div className="flex flex-wrap gap-2">
+          {allTechnologies.map((tech) => {
+            const active = filter === tech;
+            return (
               <button
                 key={tech}
                 onClick={() => setFilter(tech)}
-                className={`px-3 py-1 rounded-full text-sm font-normal border ${filter === tech
-                  ? "bg-red-950 text-white"
-                  : "border-gray-300 dark:border-slate-700 text-slate-700 dark:text-neutral-100"
-                  } hover:bg-red-950 hover:text-white transition`}
+                className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-colors ${
+                  active
+                    ? "bg-[#07172B] text-white border-[#07172B]"
+                    : "bg-white text-[#4B678A] border-[#D0E2F7] hover:border-[#2563EB] hover:text-[#1D4ED8]"
+                }`}
               >
                 {tech}
               </button>
-            ))}
-          </div>
-        </motion.h1>
+            );
+          })}
+        </div>
+      </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          {filteredProjects.map((project) => (
-            <motion.div
-              {...animationProps}
+      <div className="grid gap-6 md:grid-cols-2">
+        {filteredProjects.map((project, idx) => {
+          const hasLive = project.live && project.live !== "#";
+          const hasGithub = project.github && project.github !== "#";
+          const hasFigma = project.figma && project.figma !== "#";
+          const hasAnyLink = hasLive || hasGithub || hasFigma;
+
+          return (
+            <Motion.article
               key={project.id}
-              className="bg-slate-100 dark:bg-slate-800 rounded-lg shadow-md hover:shadow-lg flex flex-col justify-between"
-              style={{
-                filter: "drop-shadow(0 0 10px rgba(22,33,117,0.3))",
-              }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: idx * 0.05 }}
+              className="group bg-white rounded-2xl border border-[#D0E2F7] hover:border-[#2563EB]/60 shadow-[0_10px_30px_-14px_rgba(7,23,43,0.10)] hover:shadow-[0_18px_40px_-14px_rgba(29,78,216,0.18)] transition-all duration-300 flex flex-col overflow-hidden"
             >
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-fit object-cover object-center rounded-t-lg mb-2"
-              />
-              <div className="px-8 text-left flex flex-col h-full pt-3 ">
-                <div className="flex items-center flex-wrap pb-3">
-                  <h3 className="text-2xl font-semibold pr-2">
+              {/* Thumbnail */}
+              <div className="relative aspect-[16/10] bg-[#E8F1FB] overflow-hidden border-b border-[#D0E2F7]">
+                <img
+                  src={project.image}
+                  alt={project.name}
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+              </div>
+
+              {/* Body */}
+              <div className="p-6 flex flex-col flex-1 justify-between gap-5">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-[#E8F1FB] text-[#1D4ED8]">
+                      {project.title}
+                    </span>
+                    {project.status === "In Progress" && (
+                      <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-blue-100 text-[#0F2744]">
+                        {project.status}
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="text-xl font-bold text-[#07172B] group-hover:text-[#1D4ED8] transition-colors">
                     {project.name}
                   </h3>
-                  <p
-                    className={`text-xs text-center rounded-sm p-1 bg-amber-200 text-amber-800 dark:bg-amber-800 dark:text-amber-200
-              ${project.status == "In Progress" ? "block" : "hidden"}`}
-                  >
-                    {project.status}
+                  <p className="mt-2 text-sm text-[#4B678A] leading-relaxed">
+                    {project.description}
                   </p>
                 </div>
-                <p className="text-sm text-gray-700 dark:text-gray-300 pb-5">
-                  {project.description}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2 pb-5 px-8">
-                {project.tech.map((tech, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2 py-1 text-xs bg-slate-200 dark:bg-sky-800 text-red-900 dark:text-blue-100 rounded"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <div className="flex gap-4 px-9 pb-8">
-                {project.live && (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-sm text-red-950 dark:text-blue-400 hover:underline"
-                  >
-                    <FaExternalLinkAlt size={14} /> Live View
-                  </a>
-                )}
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-sm text-red-950 dark:text-blue-400 hover:underline"
-                  >
-                    <FaGithub size={14} /> GitHub
-                  </a>
-                )}
-                {project.figma && (
-                  <a
-                    href={project.figma}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-sm text-red-950 dark:text-blue-400 hover:underline"
-                  >
-                    <FaFigma size={14} /> Figma
-                  </a>
-                )}
-              </div>
 
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
+                <div className="space-y-4">
+                  {/* Tech Stack */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tech.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 text-xs font-medium bg-[#F4F8FD] text-[#1E3A5F] border border-[#D0E2F7] rounded-md"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Links */}
+                  <div className="pt-3 border-t border-[#E8F1FB] flex flex-wrap items-center gap-4">
+                    {hasLive && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1D4ED8] hover:text-[#07172B] transition-colors"
+                      >
+                        <FaExternalLinkAlt size={12} />
+                        <span>Live View</span>
+                      </a>
+                    )}
+                    {hasGithub && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1D4ED8] hover:text-[#07172B] transition-colors"
+                      >
+                        <FaGithub size={14} />
+                        <span>GitHub</span>
+                      </a>
+                    )}
+                    {hasFigma && (
+                      <a
+                        href={project.figma}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1D4ED8] hover:text-[#07172B] transition-colors"
+                      >
+                        <FaFigma size={14} />
+                        <span>Figma</span>
+                      </a>
+                    )}
+                    {!hasAnyLink && (
+                      <span className="text-xs font-mono text-[#5B7699]">
+                        Academic / Internal Showcase
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </Motion.article>
+          );
+        })}
+      </div>
     </section>
   );
-};
-
-export default Projects;
+}
