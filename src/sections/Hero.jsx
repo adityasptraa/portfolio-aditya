@@ -87,6 +87,8 @@ export default function Hero({ onOpenPdf }) {
             <img
               src={hero.imageProfileLight}
               alt={`${hero.firstName} ${hero.lastName}`}
+              decoding="async"
+              fetchPriority="high"
               className="w-full aspect-[4/4.5] object-cover object-top rounded-[1.25rem]"
             />
             <div className="px-3 pt-3 pb-1.5 flex items-center justify-between text-xs">

@@ -1,13 +1,13 @@
-import ticketMusica from "../assets/design/musica.jpg";
-import certificateDesign from "../assets/design/sertif.jpg";
-import ticketJamming from "../assets/design/jamming.jpg";
-import posterJamming from "../assets/design/posterjamming.jpg";
-import merchDesign from "../assets/design/merch.jpg";
-import nametagDesign from "../assets/design/nametag.jpg";
-import posterNightFm01 from "../assets/design/Flyer CRS 01-10-26.png";
-import posterNightFm08 from "../assets/design/08.OCT-(CRS-x-NOZZLE).png";
-import posterNightFm15 from "../assets/design/15.OCT(CRS-x-NOZZLE).png";
-import posterNightFm29 from "../assets/design/Flyer-CRS-29-10-26.png";
+import ticketMusica from "../assets/design/musica.webp";
+import certificateDesign from "../assets/design/sertif.webp";
+import ticketJamming from "../assets/design/jamming.webp";
+import posterJamming from "../assets/design/posterjamming.webp";
+import merchDesign from "../assets/design/merch.webp";
+import nametagDesign from "../assets/design/nametag.webp";
+import posterNightFm01 from "../assets/design/night-fm-01-oct.webp";
+import posterNightFm08 from "../assets/design/night-fm-08-oct.webp";
+import posterNightFm15 from "../assets/design/night-fm-15-oct.webp";
+import posterNightFm29 from "../assets/design/night-fm-29-oct.webp";
 
 export const designCategories = [
   "All",

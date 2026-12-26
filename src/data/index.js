@@ -1,7 +1,7 @@
 import cv from "../assets/cv/CV Aditya Saputra.pdf";
 
-import profileLight from "../assets/profile/GGS.jpg";
-import aboutLight from "../assets/about/about-light.jpg";
+import profileLight from "../assets/profile/ggs.webp";
+import aboutLight from "../assets/about/about-light.webp";
 
 // hero
 export const hero = {

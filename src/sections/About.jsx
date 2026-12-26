@@ -40,6 +40,8 @@ export default function About() {
             <img
               src={aboutMe.imageAboutLight}
               alt="Aditya Saputra Pratama"
+              loading="lazy"
+              decoding="async"
               className="w-full aspect-[2/3] object-cover object-top rounded-xl"
             />
           </div>

@@ -1,9 +1,9 @@
-import eLibrary from "../assets/projects/eLibrary.jpg";
-import sipetak from "../assets/projects/sipetak.jpg";
-import nuansaBudaya from "../assets/projects/nuansaBudaya.jpg";
-import shoemag from "../assets/projects/shoemag.jpg";
-import madeByCan from "../assets/projects/madeByCan.jpg";
-import djoin from "../assets/projects/djoin.png";
+import eLibrary from "../assets/projects/eLibrary.webp";
+import sipetak from "../assets/projects/sipetak.webp";
+import nuansaBudaya from "../assets/projects/nuansaBudaya.webp";
+import shoemag from "../assets/projects/shoemag.webp";
+import madeByCan from "../assets/projects/madeByCan.webp";
+import djoin from "../assets/projects/djoin.webp";
 
 export const allTechnologies = [
   "All",

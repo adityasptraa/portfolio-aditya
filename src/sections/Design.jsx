@@ -71,6 +71,7 @@ export default function Design() {
                 src={design.image}
                 alt={design.title}
                 loading="lazy"
+                decoding="async"
                 className="max-w-full max-h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-300"
               />
               <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-white/95 text-[#1D4ED8] border border-[#D0E2F7] shadow-sm">
@@ -142,6 +143,7 @@ export default function Design() {
                 <img
                   src={selectedDesign.image}
                   alt={selectedDesign.title}
+                  decoding="async"
                   className="max-w-full max-h-[65vh] object-contain rounded-lg shadow-sm"
                 />
               </div>
